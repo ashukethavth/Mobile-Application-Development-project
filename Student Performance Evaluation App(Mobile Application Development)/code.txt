@@ -1,0 +1,144 @@
+// activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#E8F0F2">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Student Performance Evaluation"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textAlignment="center"
+        android:paddingBottom="20dp"/>
+
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Student Name"
+        android:padding="12dp"
+        android:background="@drawable/edittext_bg"
+        android:layout_marginBottom="10dp"/>
+
+    <EditText
+        android:id="@+id/etMarks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Marks"
+        android:inputType="number"
+        android:padding="12dp"
+        android:background="@drawable/edittext_bg"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:background="#4CAF50"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Performance"
+        android:background="#2196F3"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="#000000"
+        android:padding="10dp"
+        android:background="#FFFFFF"/>
+</LinearLayout>
+
+// MainActivity.java
+package com.example.studentevaluation;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+
+public class MainActivity extends AppCompatActivity {
+    EditText etName, etMarks;
+    Button btnSubmit, btnView;
+    TextView tvResult;
+    String studentName = "";
+    int studentMarks = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etName = findViewById(R.id.etName);
+        etMarks = findViewById(R.id.etMarks);
+        btnSubmit = findViewById(R.id.btnSubmit);
+        btnView = findViewById(R.id.btnView);
+        tvResult = findViewById(R.id.tvResult);
+
+        btnSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                studentName = etName.getText().toString();
+                String marksText = etMarks.getText().toString();
+
+                if (studentName.isEmpty() || marksText.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Enter Name and Marks", Toast.LENGTH_SHORT).show();
+                } else {
+                    studentMarks = Integer.parseInt(marksText);
+                    Toast.makeText(MainActivity.this, "Data Saved Successfully", Toast.LENGTH_SHORT).show();
+                    etName.setText("");
+                    etMarks.setText("");
+                }
+            }
+        });
+
+        btnView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (studentMarks == -1) {
+                    Toast.makeText(MainActivity.this, "No data available", Toast.LENGTH_SHORT).show();
+                } else {
+                    String grade = calculateGrade(studentMarks);
+                    tvResult.setText("Student: " + studentName + "
+Marks: " + studentMarks + "
+Grade: " + grade);
+                }
+            }
+        });
+    }
+
+    private String calculateGrade(int marks) {
+	if (marks>100)
+	return "Invalid Marks";
+        else if (marks<=100 and marks >= 90) 
+	return "A+";
+        else if (marks >= 80) return "A";
+        else if (marks >= 70) return "B+";
+        else if (marks >= 60) return "B";
+        else if (marks >= 50) return "C";
+        else return "F";
+    }
+}
+
+// edittext_bg.xml
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#FFFFFF"/>
+    <corners android:radius="8dp"/>
+    <stroke android:width="1dp" android:color="#B0BEC5"/>
+</shape>
